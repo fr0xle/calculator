@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <vector>
 #include "../include/parser.hpp"
 
 using namespace std;
@@ -9,8 +10,13 @@ int main() {
 	string input;
 	cout << "enter your equation: ";
 	while (getline(cin,input) && !parser.checkString(input)) {
-		cout << "improper input. please only use numbers and operators. no parenthesis or letters allowed.\nenter your equation: ";
+		cout << "improper input. please only use numbers and basic arithmetic operators.\nenter your equation: ";
 	}
-	cout << endl << input;
+	cout << endl;
+	vector<string> equation = parser.getEquation();
+	cout << "this is the function you entered (commas have been removed): ";
+	for (int i=0;i<static_cast<int>(equation.size());i++) {
+		cout << equation.at(i);
+	}
 	return 0;
 }
